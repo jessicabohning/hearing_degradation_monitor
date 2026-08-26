@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearing Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">))</span>
+      <div>
+        <h1>Hearing Tracker</h1>
+        <p class="tagline">A quiet log of a loud problem.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="test" role="tab" aria-selected="true">Run test</button>
+      <button class="tab" data-tab="history" role="tab" aria-selected="false">History</button>
+    </nav>
+  </header>
+
+  <!-- ============================= TEST VIEW ============================= -->
+  <main id="view-test" class="view active">
+
+    <section id="setup" class="panel">
+      <h2>Before you start</h2>
+      <ul class="checklist">
+        <li>Plug in headphones — this only works meaningfully with left/right separation.</li>
+        <li>Find a quiet room and settle in; this takes about 3–5 minutes.</li>
+        <li>Keep your system volume at the same level you always use, so readings stay comparable day to day.</li>
+      </ul>
+      <div class="row">
+        <button id="test-tone-btn" class="btn secondary">Play a test tone (both ears)</button>
+      </div>
+      <div class="row symptom-row">
+        <label class="symptom">
+          <span>Tinnitus right now</span>
+          <input type="range" min="0" max="10" value="0" id="sym-tinnitus">
+          <output id="sym-tinnitus-out">0</output>
+        </label>
+        <label class="symptom">
+          <span>Vertigo / dizziness</span>
+          <input type="range" min="0" max="10" value="0" id="sym-vertigo">
+          <output id="sym-vertigo-out">0</output>
+        </label>
+        <label class="symptom">
+          <span>Ear fullness</span>
+          <input type="range" min="0" max="10" value="0" id="sym-fullness">
+          <output id="sym-fullness-out">0</output>
+        </label>
+      </div>
+      <div class="row">
+        <label class="notes-label" for="session-notes">Notes (optional)</label>
+        <input type="text" id="session-notes" placeholder="e.g. episode this morning, poor sleep, loud concert yesterday">
+      </div>
+      <button id="start-test-btn" class="btn primary">Start hearing test →</button>
+    </section>
+
+    <section id="runner" class="panel hidden">
+      <div class="runner-head">
+        <div class="ear-indicator" id="ear-indicator">
+          <span class="ear-dot" id="ear-dot"></span>
+          <span id="ear-label">LEFT EAR</span>
+        </div>
+        <div class="progress-text" id="progress-text">1 / 12</div>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+
+      <div class="freq-display">
+        <span class="freq-value" id="freq-value">250</span>
+        <span class="freq-unit">Hz</span>
+      </div>
+
+      <p class="instruction">
+        Turn the dial down until the tone is <em>just barely</em> at the edge of hearing —
+        the quietest level where you can still detect it. The tone plays continuously as you adjust.
+      </p>
+
+      <div class="slider-block">
+        <span class="slider-label">quiet</span>
+        <input type="range" id="level-slider" min="0" max="100" value="70">
+        <span class="slider-label">loud</span>
+      </div>
+      <div class="db-readout"><span id="db-value">-18.0</span> dB (relative)</div>
+
+      <div class="row runner-actions">
+        <button id="replay-btn" class="btn secondary">▶ Replay tone</button>
+        <button id="cant-hear-btn" class="btn secondary">I can't hear it at all</button>
+        <button id="lock-btn" class="btn primary">Lock in this level →</button>
+      </div>
+    </section>
+
+    <section id="complete" class="panel hidden">
+      <h2>Nice work.</h2>
+      <p>That's a full session — 6 frequencies, both ears. Review it before saving.</p>
+      <div id="complete-summary" class="summary-grid"></div>
+      <div class="row">
+        <button id="discard-btn" class="btn secondary">Discard</button>
+        <button id="save-btn" class="btn primary">Save session</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================ HISTORY VIEW ============================ -->
+  <main id="view-history" class="view">
+    <section class="panel">
+      <div class="history-head">
+        <h2>Trends over time</h2>
+        <div class="history-controls">
+          <select id="freq-filter"></select>
+          <a id="export-link" class="btn secondary small" href="/api/export.csv" download="hearing_data.csv">Export CSV</a>
+        </div>
+      </div>
+      <p class="hint">Lower dB = quieter sound detected = better hearing at that frequency. A rising line means thresholds are getting worse.</p>
+      <canvas id="trend-chart" height="110"></canvas>
+    </section>
+
+    <section class="panel">
+      <h2>Session log</h2>
+      <div id="session-list" class="session-list"></div>
+    </section>
+  </main>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

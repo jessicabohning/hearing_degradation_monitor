@@ -1,0 +1,184 @@
+/* ---------------------------------------------------------------------
+   Hearing Tracker — visual language borrows from audio-equipment
+   convention: LEFT ear = cool cyan, RIGHT ear = warm coral, an amber
+   accent stands in for a VU-meter "hot" signal. Dark instrument-panel
+   background so the two ear colors read clearly against it.
+------------------------------------------------------------------------ */
+
+:root {
+  --bg: #0E1418;
+  --panel: #161E24;
+  --panel-raised: #1C262D;
+  --border: #2A353D;
+  --text: #E9EEF1;
+  --text-muted: #8C9BA5;
+  --left: #4FC3E0;      /* cool cyan  = left ear  */
+  --right: #EA6E56;     /* warm coral = right ear */
+  --amber: #F0AC3F;     /* accent / primary action */
+  --amber-dim: #7A5A26;
+  --good: #5FBF8A;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(79,195,224,0.06), transparent 40%),
+    radial-gradient(circle at 85% 0%, rgba(234,110,86,0.06), transparent 40%);
+  color: var(--text);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* ---------- header ---------- */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: -2px;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  border-radius: 8px;
+  padding: 6px 9px;
+  line-height: 1;
+}
+.brand h1 { font-size: 20px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+.tagline { margin: 2px 0 0; color: var(--text-muted); font-size: 13px; }
+
+.tabs { display: flex; gap: 6px; background: var(--panel); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+.tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.tab.active { background: var(--panel-raised); color: var(--text); box-shadow: inset 0 0 0 1px var(--border); }
+
+/* ---------- layout ---------- */
+.view { display: none; }
+.view.active { display: block; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.panel h2 { margin: 0 0 14px; font-size: 16px; font-weight: 650; }
+.hidden { display: none !important; }
+.row { margin-top: 16px; }
+
+/* ---------- setup ---------- */
+.checklist { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+.symptom-row { display: flex; flex-direction: column; gap: 16px; }
+.symptom { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-muted); }
+.symptom span { flex: 0 0 130px; }
+.symptom input[type=range] { flex: 1; }
+.symptom output { font-family: var(--font-mono); width: 20px; text-align: right; color: var(--text); }
+.notes-label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+#session-notes {
+  width: 100%; background: var(--panel-raised); border: 1px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: 10px 12px; font-family: var(--font-ui); font-size: 14px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: var(--font-ui);
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 9px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.btn.primary { background: var(--amber); color: #201305; width: 100%; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.secondary { background: var(--panel-raised); color: var(--text); border-color: var(--border); }
+.btn.secondary:hover { border-color: var(--text-muted); }
+.btn.small { padding: 8px 12px; font-size: 12.5px; text-decoration: none; display: inline-block; }
+
+/* ---------- runner ---------- */
+.runner-head { display: flex; justify-content: space-between; align-items: center; }
+.ear-indicator { display: flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: 0.04em; font-size: 13px; }
+.ear-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.ear-dot.left { background: var(--left); box-shadow: 0 0 10px var(--left); }
+.ear-dot.right { background: var(--right); box-shadow: 0 0 10px var(--right); }
+.progress-text { font-family: var(--font-mono); color: var(--text-muted); font-size: 13px; }
+.progress-bar { height: 4px; background: var(--panel-raised); border-radius: 2px; margin: 12px 0 20px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--amber); width: 0%; transition: width 0.3s ease; }
+
+.freq-display { text-align: center; margin: 8px 0 6px; }
+.freq-value { font-family: var(--font-mono); font-size: 44px; font-weight: 700; }
+.freq-unit { font-family: var(--font-mono); font-size: 16px; color: var(--text-muted); margin-left: 4px; }
+
+.instruction { color: var(--text-muted); font-size: 13.5px; text-align: center; line-height: 1.6; margin: 10px auto 22px; max-width: 420px; }
+
+.slider-block { display: flex; align-items: center; gap: 12px; }
+.slider-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+#level-slider { flex: 1; accent-color: var(--amber); height: 4px; }
+.db-readout { text-align: center; margin-top: 10px; font-family: var(--font-mono); color: var(--text-muted); font-size: 13px; }
+#db-value { color: var(--text); font-size: 15px; }
+
+.runner-actions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- complete ---------- */
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+.summary-cell {
+  background: var(--panel-raised); border: 1px solid var(--border); border-radius: 9px;
+  padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between; align-items: center;
+}
+.summary-cell .freq { color: var(--text-muted); font-family: var(--font-mono); }
+.summary-cell .val { font-family: var(--font-mono); font-weight: 700; }
+.summary-cell.left .val { color: var(--left); }
+.summary-cell.right .val { color: var(--right); }
+.complete-actions .btn.primary { }
+#complete .row.runner-actions, #complete .row { display: flex; gap: 10px; }
+#complete .btn { flex: 1; }
+
+/* ---------- history ---------- */
+.history-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.history-controls { display: flex; gap: 8px; align-items: center; }
+#freq-filter {
+  background: var(--panel-raised); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-family: var(--font-ui); font-size: 13px;
+}
+.hint { color: var(--text-muted); font-size: 12.5px; margin: 6px 0 16px; }
+
+.session-list { display: flex; flex-direction: column; gap: 10px; }
+.session-item {
+  border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; background: var(--panel-raised);
+}
+.session-item .session-top { display: flex; justify-content: space-between; align-items: baseline; }
+.session-item .session-date { font-weight: 650; font-size: 13.5px; }
+.session-item .session-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 12px; }
+.session-item .session-del:hover { color: var(--right); }
+.session-item .session-notes { color: var(--text-muted); font-size: 12.5px; margin-top: 4px; }
+.session-item .session-meta { display: flex; gap: 12px; margin-top: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+.session-item .session-meta span.left-tag { color: var(--left); }
+.session-item .session-meta span.right-tag { color: var(--right); }
+
+@media (max-width: 420px) {
+  .summary-grid { grid-template-columns: 1fr; }
+}
