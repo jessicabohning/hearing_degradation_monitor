@@ -3,7 +3,7 @@
 // ---------------------------------------------------------------------
 
 const FREQUENCIES = [250, 500, 1000, 2000, 4000, 8000]; // standard audiometric bands
-const DB_MIN = -60; // slider = 0  -> quietest testable level
+const DB_MIN = -80; // slider = 0  -> quietest testable level
 const DB_MAX = 0;   // slider = 100 -> loudest testable level
 const NO_RESPONSE_DB = 5; // sentinel: couldn't hear it even at max output
 
@@ -302,6 +302,11 @@ function renderChart() {
       scales: {
         y: {
           reverse: false,
+          // Fixed to the test's actual range (-60 to 0 dB, plus the
+          // +5 "no response" sentinel) so the axis doesn't rescale
+          // between sessions and small changes don't look exaggerated.
+          min: DB_MIN - 5,
+          max: NO_RESPONSE_DB + 5,
           title: { display: true, text: "Threshold (dB, lower = better)", color: "#8C9BA5" },
           ticks: { color: "#8C9BA5" },
           grid: { color: "#2A353D" },
